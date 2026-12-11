@@ -1,0 +1,75 @@
+{
+  "historicalTotals": [
+    {
+      "player": "Alessio S",
+      "wins": 1,
+      "totalVotes": 4
+    },
+    {
+      "player": "Alex",
+      "wins": 2,
+      "totalVotes": 8
+    },
+    {
+      "player": "Edwin",
+      "wins": 1,
+      "totalVotes": 3
+    },
+    {
+      "player": "Guannan",
+      "wins": 1,
+      "totalVotes": 6
+    },
+    {
+      "player": "Tobias",
+      "wins": 1,
+      "totalVotes": 4
+    },
+    {
+      "player": "Luis",
+      "wins": 1,
+      "totalVotes": 5
+    },
+    {
+      "player": "Lucas",
+      "wins": 1,
+      "totalVotes": 4
+    },
+    {
+      "player": "Francesco",
+      "wins": 1,
+      "totalVotes": 1
+    },
+    {
+      "player": "Leo",
+      "wins": 1,
+      "totalVotes": 3
+    },
+    {
+      "player": "Juan",
+      "wins": 3,
+      "totalVotes": 9
+    },
+    {
+      "player": "Balint",
+      "wins": 1,
+      "totalVotes": 6
+    },
+    {
+      "player": "Adria",
+      "wins": 1,
+      "totalVotes": 3
+    },
+    {
+      "player": "Nils",
+      "wins": 1,
+      "totalVotes": 4
+    },
+    {
+      "player": "Mino",
+      "wins": 1,
+      "totalVotes": 2
+    }
+  ],
+  "polls": {}
+}
