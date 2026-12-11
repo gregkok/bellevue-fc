@@ -1,0 +1,42 @@
+[
+  {
+    "id": "autumn-cup-2026",
+    "title": "Bellevue united Autumn Cup",
+    "date": "2026-08-29",
+    "category": "Tournament",
+    "summary": "Get ready for our autumn tournament! The Bellevue United autumn cup 2026 is officially on the horizon. Check out the flyer and start getting your team ready.",
+    "content": "Get ready for our next tournament! The Bellevue United Autumn Cup 2026 is officially on the horizon.\n\nThis time we are trying a new format. Instead of registering individually, you can register your team!\nYou can still register individually and we will pair you with a team. Or you can register a partial team and we will find other players to complete the ranks!\nRegister as soon as possible and bring as many of your friends as you can!\n\nThe more the merrier. We can't wait to see you all there!",
+    "image": "./assets/images/autumn_cup_flyer_2026.png",
+    "buttonName": "Register",
+    "buttonLink": "https://forms.gle/dLkE7fKXmLj71h367"
+  },
+  {
+    "id": "lucas-player-of-the-week",
+    "title": "Lucas wins player of the week",
+    "date": "2026-06-13",
+    "category": "News",
+    "summary": "7 May 2026 - Lucas wins PotW",
+    "content": "Great performances certainly attract a lot of attention.\n\nThe problem is when 3 different players divided the opinion of the voters.\nWhoever witnessed last week's game must have surely been treated to a spectacle.\n\nPavlos, Edwin and Lucas fought toe to toe, but Lucas came out the winner!!\n\nLucas had done his duty towards his nation. And even if he was not called for the World Cup, by winning the prestigious \"Bellevue United FC PofW\" award, he put all the pressure on the Seleção, tonight, to prove they are worthy!",
+    "image": "./assets/images/lucas.png"
+  },
+  {
+    "id": "luis-player-of-the-week",
+    "title": "Luis wins player of the week",
+    "date": "2026-06-08",
+    "category": "News",
+    "summary": "23 May 2026 - Luis wins player of the week",
+    "content": "After a sensational performance, Luis got the most votes for player of the week.\n\nLuis joins the legendery list of players of Bellevue United such as Alessio, Edwin, Guannan and Tobias, that have been voted as PotW until now.\n\nNevertheless, Alex still dominates the rankings with 2 consecutive PotW nominations.\n\nWill Luis be able to keep performing to make it to the prestigious first place?\n\nStay tuned to find out!!",
+    "image": "./assets/images/Luis.jpg"
+  },
+  {
+    "id": "summer-cup-2026",
+    "title": "Bellevue United Summer Cup 2026 Announced!",
+    "date": "2026-04-26",
+    "category": "Tournament",
+    "summary": "Get ready for our biggest tournament yet! The Bellevue United Summer Cup 2026 is officially on the horizon. Check out the flyer and start getting your team ready.",
+    "content": "Get ready for our biggest tournament yet! The Bellevue United Summer Cup 2026 is officially on the horizon.\n\nAfter a fantastic turnout last year, we are expanding the format to include better prizes, and a full day of fun for friends and families alongside the matches.\n\nRegister as soon as possible and bring as many of your friends as you can!\n\nThe more the merrier. We can't wait to see you all there!",
+    "image": "./assets/images/Summer_cup_2026.png",
+    "buttonName": "Register for Summer Cup",
+    "expirationDate": "2026-05-30"
+  }
+]
