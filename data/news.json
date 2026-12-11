@@ -1,11 +1,20 @@
 [
   {
+    "id": "winter-cup-2026-recap",
+    "title": "Dynamo take it all at the Winter Cup",
+    "date": "2026-12-11",
+    "category": "Tournament",
+    "summary": "Four teams, a lot of new faces and an unbeaten Dynamo made for a great Winter Cup on 29 November.",
+    "content": "On 29 November, four teams came together for the Bellevue United Winter Cup, including Dynamo and Tingilingis FC. What made this cup a little different was that around 70–80% of the participants were non-members. And as a little bonus, there were no fights! It was a really relaxed evening of football. Dynamo comfortably won the cup, winning every single game, with only the yellow team having a chance to challenge them if they managed a very big winning margin in their final game. Dynamo also swept the individual awards, including top scorer and player of the tournament. With some Brazilian football-inspiring music in the background, good football and, most importantly, good vibes, it was a great evening. We’re already looking forward to the next cup!",
+    "image": "./assets/images/winter_cup_2026.jpg"
+  },
+  {
     "id": "autumn-cup-2026",
     "title": "Bellevue united Autumn Cup",
     "date": "2026-08-29",
     "category": "Tournament",
     "summary": "Get ready for our autumn tournament! The Bellevue United autumn cup 2026 is officially on the horizon. Check out the flyer and start getting your team ready.",
-    "content": "Get ready for our next tournament! The Bellevue United Autumn Cup 2026 is officially on the horizon.\n\nThis time we are trying a new format. Instead of registering individually, you can register your team!\nYou can still register individually and we will pair you with a team. Or you can register a partial team and we will find other players to complete the ranks!\nRegister as soon as possible and bring as many of your friends as you can!\n\nThe more the merrier. We can't wait to see you all there!",
+    "content": "Get ready for our next tournament! The Bellevue United Autumn Cup 2026 is officially on the horizon. \n\nThis time we are trying a new format. Instead of registering individually, you can register your team!\nYou can still register individually and we will pair you with a team. Or you can register a partial team and we will find other players to complete the ranks!\nRegister as soon as possible and bring as many of your friends as you can!\n\nThe more the merrier. We can't wait to see you all there!",
     "image": "./assets/images/autumn_cup_flyer_2026.png",
     "buttonName": "Register",
     "buttonLink": "https://forms.gle/dLkE7fKXmLj71h367"
