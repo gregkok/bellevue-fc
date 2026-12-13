@@ -71,5 +71,24 @@
       "totalVotes": 2
     }
   ],
-  "polls": {}
+  "polls": {
+    "match-2026-12-11": {
+      "date": "2026-12-11",
+      "winner": "Farrukh’s friend",
+      "votes": [
+        {
+          "player": "Farrukh’s friend",
+          "count": 4
+        },
+        {
+          "player": "Mimmo",
+          "count": 0
+        },
+        {
+          "player": "Noe",
+          "count": 1
+        }
+      ]
+    }
+  }
 }
