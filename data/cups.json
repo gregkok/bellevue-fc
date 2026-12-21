@@ -1,0 +1,47 @@
+{
+  "unassignedTitles": [
+    { "team": "Budget Munich", "titles": 2 }
+  ],
+  "editions": [
+    {
+      "id": "winter-cup-2026",
+      "title": "Winter Cup",
+      "date": "2026-11-29",
+      "winner": "Dynamo",
+      "highlight": "Won every game and took both individual awards.",
+      "recapId": "winter-cup-2026-recap"
+    },
+    {
+      "id": "autumn-cup-2026",
+      "title": "Autumn Cup",
+      "date": "2026-10-03",
+      "location": "Bellevue BP",
+      "winner": "Budget Munich",
+      "highlight": "Won with a game to spare. One player took both MVP and top scorer.",
+      "photo": "./assets/images/autumn_cup_2026_winners.webp",
+      "recapId": "autumn-cup-2026-recap"
+    },
+    {
+      "id": "summer-cup-2026",
+      "title": "Summer Cup",
+      "date": "2026-05-30",
+      "location": "Bellevue BP",
+      "poster": "./assets/images/Summer_cup_2026.png"
+    },
+    {
+      "id": "christmas-cup-2024",
+      "title": "Christmas Cup 2024",
+      "poster": "./assets/images/poster_christmas_cup_2024.webp"
+    },
+    {
+      "id": "autumn-cup-2024",
+      "title": "Autumn Cup 2024",
+      "photo": "./assets/images/autum_cup_2024_1.jpg"
+    },
+    {
+      "id": "summer-cup-2024",
+      "title": "Summer Cup 2024",
+      "photo": "./assets/images/summer_cup_2024_2.jpg"
+    }
+  ]
+}
