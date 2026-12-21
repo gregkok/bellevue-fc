@@ -86,9 +86,9 @@ h1 svg { position: absolute; width: 104%; left: -1%; bottom: -.082em; height: .1
     border-radius: 18px; background: var(--deep); cursor: inherit; touch-action: pan-y pinch-zoom;
 }
 .photo-set button:focus-visible { outline: 4px solid var(--gold); outline-offset: -5px }
-.photo-set button:first-child { transform: rotate(calc(-1 * var(--tilt))) }
-.photo-set button:nth-child(2) { width: var(--width) }
-.photo-set button:last-child { transform: rotate(var(--tilt)) }
+.photo-set button:has(+ .featured) { transform: rotate(calc(-1 * var(--tilt))) }
+.photo-set .featured { width: var(--width) }
+.photo-set .featured + button { transform: rotate(var(--tilt)) }
 .photo-set img { width: 100%; height: 100%; pointer-events: none }
 .photo-set button:first-child img { object-position: 70% center }
 .photo-set button:last-child img { object-position: 25% center }
@@ -107,7 +107,7 @@ h1 svg { position: absolute; width: 104%; left: -1%; bottom: -.082em; height: .1
 #photo-motion:hover { background: var(--deep); color: var(--gold) }
 #photo-motion[data-paused=true] svg:first-child, #photo-motion[data-paused=false] svg:last-child { display: none }
 
-/* The leaderboard stays visible while visitors browse the two updates panels. */
+/* Player standings remain visible while visitors browse club updates. */
 .club-board {
     width: min(1200px, 100% - var(--space) * 2);
     padding-block: clamp(24px, 2.5vw, 44px) clamp(56px, 6vw, 110px);
@@ -168,9 +168,29 @@ td { border-bottom: 1px solid var(--line) }
 :is(th,td):first-child { width: 12%; text-align: center }
 :is(th,td):nth-child(2) { width: 48%; text-align: left; overflow-wrap: anywhere }
 td:nth-child(2), td:nth-child(3) { font-weight: 700 }
-tbody tr:first-child { background: var(--navy); color: white }
-tbody tr:first-child td:first-child { color: var(--gold); border-radius: 10px 0 0 10px; font-weight: 800 }
-tbody tr:first-child td:last-child { border-radius: 0 10px 10px 0 }
+tbody tr:is(:first-child, [data-rank="1"]) { background: var(--navy); color: white }
+tbody tr:is(:first-child, [data-rank="1"]) td:first-child { color: var(--gold); border-radius: 10px 0 0 10px; font-weight: 800 }
+tbody tr:is(:first-child, [data-rank="1"]) td:last-child { border-radius: 0 10px 10px 0 }
+
+/* Cup records */
+#cups h2 { font-size: 1.3rem; margin-top: 24px }
+#cup-standings :is(th, td):nth-child(2) { width: auto }
+#cup-standings td:nth-child(3) { font-weight: 400; white-space: nowrap }
+#cup-standings td:last-child { font-weight: 800 }
+#cup-standings p, .cup p { font-size: .9rem; color: var(--muted); line-height: 1.45 }
+#cup-standings p { margin-top: 12px }
+.cup { display: flex; position: relative; align-items: flex-start; gap: 18px; padding: 20px 0 10px; border-bottom: 1px solid var(--line) }
+.cup .thumb { width: 25%; flex: none; aspect-ratio: 1.25 }
+.cup .thumb img { object-position: center }
+.cup h3 { margin: 6px 0 4px }
+.cup :is(a, button) { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 700 }
+.cup :is(a, button)::after { content: ""; position: absolute; inset: 0 }
+.cup :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px }
+.cup svg { width: 16px; height: 16px }
+.cup a svg { transform: rotate(-45deg) }
+.cup.compact { padding-block: 12px }
+.cup.compact > div { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px }
+.intro .more { margin-top: 10px }
 
 /* Fixtures */
 #events .heading { gap: 12px; margin-block: 24px 12px }
@@ -209,6 +229,10 @@ dialog .meta { margin: 8px 48px 16px 0 }
 dialog h2 { margin-bottom: 24px }
 dialog img { border-radius: 8px; margin: auto; max-height: 70dvh; object-fit: contain }
 #news-modal-body { white-space: pre-line; line-height: 1.75; color: #293d51; margin-top: 22px }
+#news-modal-photos:not(:empty) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px }
+#news-modal-photos figure { margin: 0 }
+#news-modal-photos img { width: 100%; max-height: none; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 36% }
+#news-modal-photos figcaption { margin-top: 8px; font-size: .9rem; font-weight: 600 }
 #news-modal-actions:not(:empty) { margin-top: 26px }
 
 #about { background: #f1e8cf; padding-block: clamp(44px, 6vw, 88px) }
@@ -268,6 +292,8 @@ dialog article h2 { margin-top: 18px }
     .story { grid-template-columns: 26vw minmax(0, 1fr); gap: 14px; padding-block: 18px }
     .story > svg { display: none }
     .story h3 { font-size: clamp(1.05rem, 4.1vw, 1.25rem); margin-top: 5px }
+    .cup { gap: 12px }
+    .cup .thumb { aspect-ratio: 1 }
     .thumb { aspect-ratio: 1.15 }
     .meta { gap: 6px; font-size: .61rem; letter-spacing: .06em }
     .meta time { font-size: .74rem; gap: 6px }
@@ -282,10 +308,17 @@ dialog article h2 { margin-top: 18px }
     footer p span:last-child { display: none }
 }
 @media (max-width: 480px) {
+    [role=tab] { gap: 6px; padding-inline: 4px; font-size: .96rem }
+    #cup-standings table { font-size: .9rem }
+    #cup-standings th { font-size: .65rem; letter-spacing: .06em }
+    #news-modal-photos:not(:empty) { grid-template-columns: 1fr }
     .switch { width: 100% }
     .switch button { flex: 1 }
     .album { --width: min(78vw, 100vw - 106px) }
     th, td { padding: 10px 7px }
+}
+@media (max-width: 360px) {
+    [role=tab] svg { display: none }
 }
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth }

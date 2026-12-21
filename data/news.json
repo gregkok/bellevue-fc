@@ -18,6 +18,28 @@
     "image": "./assets/images/winter_cup_2026.jpg"
   },
   {
+    "id": "autumn-cup-2026-recap",
+    "title": "Budget Munich lift the Autumn Cup",
+    "date": "2026-10-03",
+    "category": "Tournament",
+    "summary": "The core squad had won two Cups under other names. This was their first as Budget Munich.",
+    "content": "Budget Munich clinched the Autumn Cup with a game to spare in front of what may have been Bellevue’s biggest crowd yet. The core of the side had won twice under other names, but this was their first title as Budget Munich. One player scooped both the MVP and top scorer awards. “One of our best Cups. We won, the atmosphere was brilliant and, for once, everyone went home on their own two legs,” said Greg, Budget Munich’s self-declared manager, while still on crutches from the Summer Cup.",
+    "image": "./assets/images/autumn_cup_2026_group.webp",
+    "imageAlt": "The Autumn Cup teams together on the pitch at Bellevue",
+    "photos": [
+      {
+        "src": "./assets/images/autumn_cup_2026_winners.webp",
+        "alt": "Budget Munich celebrating with the Cup in their yellow shirts",
+        "caption": "Budget Munich, Autumn Cup winners"
+      },
+      {
+        "src": "./assets/images/autumn_cup_2026_awards.webp",
+        "alt": "The Autumn Cup double award winner holding both trophies",
+        "caption": "MVP and top scorer"
+      }
+    ]
+  },
+  {
     "id": "autumn-cup-2026",
     "title": "Bellevue united Autumn Cup",
     "date": "2026-08-29",
@@ -26,6 +48,7 @@
     "content": "Get ready for our next tournament! The Bellevue United Autumn Cup 2026 is officially on the horizon.\n\nThis time we are trying a new format. Instead of registering individually, you can register your team!\nYou can still register individually and we will pair you with a team. Or you can register a partial team and we will find other players to complete the ranks!\nRegister as soon as possible and bring as many of your friends as you can!\n\nThe more the merrier. We can't wait to see you all there!",
     "image": "./assets/images/autumn_cup_flyer_2026.png",
     "buttonName": "Register",
+    "expirationDate": "2026-10-03",
     "buttonLink": "https://forms.gle/dLkE7fKXmLj71h367"
   },
   {

@@ -1,4 +1,4 @@
-import { clubDate, rankPlayers } from './content.mjs';
+import { clubDate, rankCupTeams, rankPlayers } from './content.mjs';
 import { setupGallery } from './gallery.mjs';
 
 const byId = id => document.getElementById(id);
@@ -18,10 +18,10 @@ async function fetchContent(name) {
 
 byId('current-year').textContent = clubDate().slice(0, 4);
 
-// The masthead links take visitors directly to each tab, including on a shared URL.
+// Section links take visitors directly to each tab, including on a shared URL.
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const updates = byId('updates');
-const links = [...document.querySelectorAll('nav a')];
+const links = [...document.querySelectorAll('a[href^="#"]')];
 function selectPanel(value) {
     for (const tab of tabs) {
         const panel = byId(tab.getAttribute('aria-controls'));
@@ -134,12 +134,18 @@ function openNewsModal(news) {
     const image = byId('news-modal-image');
     const url = safeUrl(news.image);
     image.hidden = !url;
+    image.alt = news.imageAlt ?? '';
     if (url) image.src = url;
     byId('news-modal-category').textContent = news.category;
     byId('news-modal-date').dateTime = news.date;
     byId('news-modal-date').textContent = formatDate(news.date);
     byId('news-modal-title').textContent = news.title;
     byId('news-modal-body').textContent = news.content || news.summary;
+    byId('news-modal-photos').innerHTML = (news.photos ?? []).map(photo => `
+        <figure>
+            <img src="${escapeHtml(safeUrl(photo.src))}" alt="${escapeHtml(photo.alt)}" loading="lazy">
+            <figcaption>${escapeHtml(photo.caption)}</figcaption>
+        </figure>`).join('');
 
     const actions = byId('news-modal-actions');
     const expired = news.expirationDate && news.expirationDate < clubDate();
@@ -204,13 +210,17 @@ function eventRow(event, isPast) {
         </article>`;
 }
 
-function renderEvents(events) {
+function renderEvents(events, editions) {
     const today = clubDate();
     const byDateAndTime = (a, b) =>
         (a.date ?? '9999-12-31').localeCompare(b.date ?? '9999-12-31') ||
         (a.startTime ?? '').localeCompare(b.startTime ?? '');
     const next = events.filter(event => !event.date || event.date >= today).sort(byDateAndTime);
-    const previous = events.filter(event => event.date && event.date < today).sort((a, b) => byDateAndTime(b, a));
+    const tournaments = editions.map(cup => ({
+        ...cup, type: 'Tournament', description: cup.winner ? `Winners · ${cup.winner}` : ''
+    }));
+    const previous = [...events, ...tournaments].filter(event => event.date && event.date < today)
+        .sort((a, b) => byDateAndTime(b, a));
     future.innerHTML = next.map(event => eventRow(event, false)).join('') || `
         <div class="empty">
             <svg aria-hidden="true"><use href="#calendar"/></svg>
@@ -222,7 +232,61 @@ function renderEvents(events) {
     limitList(past, '.event', 3, 'View all past events');
 }
 
-// Standings
+// Cup titles and archive
+function cupRow(cup, recap) {
+    const title = escapeHtml(cup.title);
+    const edition = cup.date ? `${title} ${escapeHtml(cup.date.slice(0, 4))}` : title;
+    const date = cup.date ? `<time datetime="${escapeHtml(cup.date)}">${formatDate(cup.date)}</time>` : '';
+    const compact = !cup.winner && !cup.highlight && !recap;
+    const thumbnail = !compact && safeUrl(cup.photo || recap?.image);
+    const media = safeUrl(cup.photo || cup.poster);
+    let action = '';
+    if (recap) {
+        action = `<button data-recap="${escapeHtml(recap.id)}" aria-haspopup="dialog"
+            aria-label="Read recap for ${edition}">Read recap ${arrow}</button>`;
+    } else if (media) {
+        const label = cup.photo ? 'View photo' : 'View poster';
+        action = `<a href="${escapeHtml(media)}" target="_blank" rel="noopener"
+            aria-label="${label} for ${edition}">${label} ${arrow}</a>`;
+    }
+    return `
+        <article class="cup${compact ? ' compact' : ''}">
+            ${thumbnail ? `<div class="thumb"><img src="${escapeHtml(thumbnail)}" loading="lazy" alt=""></div>` : ''}
+            <div>
+                <div class="meta"><span>${title}</span>${date}</div>
+                ${cup.winner ? `<h3>${escapeHtml(cup.winner)}</h3>` : ''}
+                ${cup.highlight ? `<p>${escapeHtml(cup.highlight)}</p>` : ''}
+                ${action}
+            </div>
+        </article>`;
+}
+
+function renderCups(cups, articles) {
+    const teams = rankCupTeams(cups);
+    const notes = cups.unassignedTitles.map(({ team, titles }) =>
+        `${escapeHtml(team)}’s total includes ${escapeHtml(titles)} earlier ${titles === 1 ? 'win' : 'wins'} with no dates on record.`
+    );
+    byId('cup-standings').innerHTML = teams.length ? `
+        <table aria-label="Cup titles by team">
+            <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Latest win</th><th scope="col">Titles</th></tr></thead>
+            <tbody>${teams.map(({ team, titles, latest, rank }) => `
+                <tr data-rank="${rank}"><td>${rank}</td><td>${escapeHtml(team)}</td><td>${latest ? formatDate(latest) : '—'}</td><td>${escapeHtml(titles)}</td></tr>
+            `).join('')}</tbody>
+        </table>
+        <p>Each title goes to the team name used on the day. ${notes.join(' ')}</p>` : '<p>No winners recorded yet.</p>';
+
+    const archive = byId('cup-history');
+    const byArticleId = new Map(articles.map(article => [article.id, article]));
+    archive.innerHTML = cups.editions.map(cup => cupRow(cup, byArticleId.get(cup.recapId))).join('')
+        || '<p>No Cups recorded yet.</p>';
+    limitList(archive, '.cup', 2, 'View all Cups');
+    archive.addEventListener('click', event => {
+        const button = event.target.closest('[data-recap]');
+        if (button) openNewsModal(byArticleId.get(button.dataset.recap));
+    });
+}
+
+// Player standings
 const refresh = byId('reload-leaderboard');
 async function loadLeaderboard() {
     const container = byId('leaderboard-container');
@@ -254,12 +318,23 @@ async function loadLeaderboard() {
     }
 }
 
-fetchContent('events').then(renderEvents).catch(error => {
-    future.textContent = past.textContent = 'Events are temporarily unavailable.';
+// A missing recap or Cup archive should not hide the rest of the board.
+const news = fetchContent('news');
+const cups = fetchContent('cups');
+news.then(renderNews).catch(error => {
+    newsContainer.textContent = 'News is temporarily unavailable.';
     console.error(error);
 });
-fetchContent('news').then(renderNews).catch(error => {
-    newsContainer.textContent = 'News is temporarily unavailable.';
+Promise.all([cups, news.catch(() => [])]).then(([records, articles]) => {
+    renderCups(records, articles);
+}).catch(error => {
+    byId('cup-standings').textContent = 'Cup records are temporarily unavailable.';
+    console.error(error);
+});
+Promise.all([fetchContent('events'), cups.catch(() => null)]).then(([events, records]) => {
+    renderEvents(events, records?.editions ?? []);
+}).catch(error => {
+    future.textContent = past.textContent = 'Events are temporarily unavailable.';
     console.error(error);
 });
 refresh.addEventListener('click', loadLeaderboard);
