@@ -34,4 +34,6 @@ Each match poll stores the date, winner and aggregate count for each candidate. 
 
 Use the existing spelling for returning players. Imported cumulative figures live in `historicalTotals`. Record a match tally only when its votes and win are outside those imported totals. The site calculates the current standings from the imported totals and the match tallies, so corrections replace the old contribution automatically. Publish candidate names and aggregate counts only. Keep screenshots and individual ballots out of this public repository.
 
+After editing website CSS or JavaScript, run `node scripts/check-content.mjs --update-assets` and commit the updated URLs in `index.html` and `assets/js/site.mjs`. Each changed file gets a new URL so returning visitors load the matching styles and scripts. Content-only edits need no version update.
+
 Run `node scripts/check-content.mjs` and `node --test`, preview via `python3 -m http.server 8000`, then open a PR or publish as requested. After publishing, check the GitHub Pages deployment and the affected section on the live site.

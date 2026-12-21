@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { nameKey } from '../assets/js/content.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -28,6 +29,23 @@ async function checkLink(value, label) {
         assert(url.href.startsWith(root.href), `${label}: local path must stay inside the site`);
         assert((await stat(url)).isFile(), `${label}: local path must point to a file`);
     }
+}
+
+// GitHub Pages caches scripts and styles separately from the page that uses them.
+async function checkAssetVersions(path) {
+    const file = new URL(path, root);
+    const source = await readFile(file, 'utf8');
+    let updated = source;
+    const assets = /(["'])(\.\/[\w./-]+\.(?:css|mjs))(?:\?v=[\w.-]+)?\1/g;
+    for (const [reference, quote, asset] of source.matchAll(assets)) {
+        const bytes = await readFile(new URL(asset, file));
+        const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+        updated = updated.replace(reference, `${quote}${asset}?v=${version}${quote}`);
+    }
+    if (updated === source) return;
+    assert(process.argv.includes('--update-assets'),
+        `${path} has stale asset URLs. Run node scripts/check-content.mjs --update-assets`);
+    await writeFile(file, updated);
 }
 
 const [events, news, leaderboard, cups] = await Promise.all(['events', 'news', 'leaderboard', 'cups'].map(read));
@@ -117,4 +135,7 @@ for (const [matchId, poll] of Object.entries(leaderboard.polls)) {
         `${label}: winner must be a candidate with the highest positive vote count`);
 }
 
+// Resolve imported modules before computing the version of the script in the HTML.
+await checkAssetVersions('assets/js/site.mjs');
+await checkAssetVersions('index.html');
 console.log(`Checked ${events.length} events, ${cups.editions.length} Cups, ${news.length} articles, ${leaderboard.historicalTotals.length} historical standings and ${Object.keys(leaderboard.polls).length} match polls.`);
