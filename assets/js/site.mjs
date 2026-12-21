@@ -1,5 +1,5 @@
-import { clubDate, rankCupTeams, rankPlayers } from './content.mjs';
-import { setupGallery } from './gallery.mjs';
+import { clubDate, rankCupTeams, rankPlayers } from './content.mjs?v=fe25f75341b8';
+import { setupGallery } from './gallery.mjs?v=f788aab46cf0';
 
 const byId = id => document.getElementById(id);
 const joinFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdPeQCVel3VL_6kfFlUK4VdT3aC5kJqm5q2kiCgV-GPtWM2gw/viewform';
@@ -143,7 +143,7 @@ function openNewsModal(news) {
     byId('news-modal-body').textContent = news.content || news.summary;
     byId('news-modal-photos').innerHTML = (news.photos ?? []).map(photo => `
         <figure>
-            <img src="${escapeHtml(safeUrl(photo.src))}" alt="${escapeHtml(photo.alt)}" loading="lazy">
+            <img src="${escapeHtml(safeUrl(photo.src))}" alt="${escapeHtml(photo.alt)}">
             <figcaption>${escapeHtml(photo.caption)}</figcaption>
         </figure>`).join('');
 
