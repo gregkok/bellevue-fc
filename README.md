@@ -17,7 +17,7 @@ Use `YYYY-MM-DD` dates. Put attached public images in `assets/images/` and refer
 
 For an illustrated recap, set `image` and `imageAlt` for the lead picture. Optional `photos` entries each have `src`, `alt` and `caption`. The hero carousel uses the buttons in `.photo-set` in [index.html](index.html).
 
-The [Cups tab](https://www.bellevueunited.se/#cups) counts one title for each known winner. Keep wins whose editions are unknown in `unassignedTitles`. When matching one to an edition, reduce that team’s unassigned count by one and remove the row at zero. Omit unknown dates or winners. Dated Cups also appear in Past matches, so move a completed Cup out of `events.json` when adding it to the archive.
+The [Cups tab](https://www.bellevueunited.se/#cups) credits each title to the team name used at that Cup. Teams with the same number of titles share a rank. If the players won earlier Cups under unknown names, mention them in the highlight. Only use `unassignedTitles` when the winning name is known but the edition is missing. When matching a win to an edition, reduce that team’s unassigned count by one and remove the row at zero. Omit unknown dates or winners. Dated Cups also appear in Past matches, so move a completed Cup out of `events.json` when adding it to the archive.
 
 Each match poll stores the date, winner and aggregate count for each candidate. Include candidates who received zero votes. Example poll entry:
 

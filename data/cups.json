@@ -1,7 +1,5 @@
 {
-  "unassignedTitles": [
-    { "team": "Budget Munich", "titles": 2 }
-  ],
+  "unassignedTitles": [],
   "editions": [
     {
       "id": "winter-cup-2026",
@@ -17,7 +15,7 @@
       "date": "2026-10-03",
       "location": "Bellevue BP",
       "winner": "Budget Munich",
-      "highlight": "Won with a game to spare. One player took both MVP and top scorer.",
+      "highlight": "First title as Budget Munich, with a game to spare. The core squad had won two Cups under other names.",
       "photo": "./assets/images/autumn_cup_2026_winners.webp",
       "recapId": "autumn-cup-2026-recap"
     },

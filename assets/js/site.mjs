@@ -269,11 +269,11 @@ function renderCups(cups, articles) {
     byId('cup-standings').innerHTML = teams.length ? `
         <table aria-label="Cup titles by team">
             <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Latest win</th><th scope="col">Titles</th></tr></thead>
-            <tbody>${teams.map(({ team, titles, latest }, index) => `
-                <tr><td>${index + 1}</td><td>${escapeHtml(team)}</td><td>${latest ? formatDate(latest) : '—'}</td><td>${escapeHtml(titles)}</td></tr>
+            <tbody>${teams.map(({ team, titles, latest, rank }) => `
+                <tr data-rank="${rank}"><td>${rank}</td><td>${escapeHtml(team)}</td><td>${latest ? formatDate(latest) : '—'}</td><td>${escapeHtml(titles)}</td></tr>
             `).join('')}</tbody>
         </table>
-        ${notes.length ? `<p>${notes.join(' ')}</p>` : ''}` : '<p>No winners recorded yet.</p>';
+        <p>Each title goes to the team name used on the day. ${notes.join(' ')}</p>` : '<p>No winners recorded yet.</p>';
 
     const archive = byId('cup-history');
     const byArticleId = new Map(articles.map(article => [article.id, article]));

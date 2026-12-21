@@ -168,9 +168,9 @@ td { border-bottom: 1px solid var(--line) }
 :is(th,td):first-child { width: 12%; text-align: center }
 :is(th,td):nth-child(2) { width: 48%; text-align: left; overflow-wrap: anywhere }
 td:nth-child(2), td:nth-child(3) { font-weight: 700 }
-tbody tr:first-child { background: var(--navy); color: white }
-tbody tr:first-child td:first-child { color: var(--gold); border-radius: 10px 0 0 10px; font-weight: 800 }
-tbody tr:first-child td:last-child { border-radius: 0 10px 10px 0 }
+tbody tr:is(:first-child, [data-rank="1"]) { background: var(--navy); color: white }
+tbody tr:is(:first-child, [data-rank="1"]) td:first-child { color: var(--gold); border-radius: 10px 0 0 10px; font-weight: 800 }
+tbody tr:is(:first-child, [data-rank="1"]) td:last-child { border-radius: 0 10px 10px 0 }
 
 /* Cup records */
 #cups h2 { font-size: 1.3rem; margin-top: 24px }

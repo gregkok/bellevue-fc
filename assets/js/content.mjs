@@ -44,5 +44,10 @@ export function rankCupTeams({ unassignedTitles, editions }) {
         if (date && (!row.latest || date > row.latest)) row.latest = date;
         standings.set(key, row);
     }
-    return [...standings.values()].sort((a, b) => b.titles - a.titles || a.team.localeCompare(b.team));
+    const teams = [...standings.values()].sort((a, b) => b.titles - a.titles || a.team.localeCompare(b.team));
+    teams.forEach((team, index) => {
+        const previous = teams[index - 1];
+        team.rank = team.titles === previous?.titles ? previous.rank : index + 1;
+    });
+    return teams;
 }
